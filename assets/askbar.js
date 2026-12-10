@@ -36,8 +36,8 @@
     if (page === 'work' && work) {
       a.href = '../service/?ref=' + key + '#request';
       var img = el('img');
-      img.loading = 'lazy';   // PC에서는 사진 칸이 숨겨져 있어 받지 않는다
-      img.src = '../' + work.img; img.alt = ''; img.width = 42; img.height = 42; img.decoding = 'async';
+      img.setAttribute('data-src', '../' + work.img);   // 주소는 휴대폰 폭일 때만 넣는다(PC는 사진 칸이 숨겨져 있음)
+      img.alt = ''; img.width = 42; img.height = 42; img.decoding = 'async';
       ref.appendChild(img);
       txt.appendChild(el('small', '', '이 작업처럼 만들고 싶다면'));
       txt.appendChild(el('b', '', work.name));
@@ -69,7 +69,9 @@
   function watch(bar) {
     var wide = window.matchMedia ? window.matchMedia('(min-width: 900px)') : { matches: false };
     var formSeen = false;
+    var thumb = bar.querySelector('img[data-src]');
     function update() {
+      if (thumb && !wide.matches && !thumb.getAttribute('src')) thumb.src = thumb.getAttribute('data-src');
       var on = !formSeen && (!wide.matches || window.scrollY > window.innerHeight * 0.6);
       bar.classList.toggle('is-on', on);
       if (on) { bar.removeAttribute('aria-hidden'); bar.removeAttribute('tabindex'); }
