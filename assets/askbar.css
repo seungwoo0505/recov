@@ -1,0 +1,15 @@
+/* RECOV LAB — 첫 화면 한 줄 소개 · 의뢰 띠 · 의뢰 양식의 참고 작업 카드 */
+
+/* 첫 화면 한 줄 소개 */
+.hero-copy { position: absolute; z-index: 6; left: var(--gutter); right: var(--gutter); top: 92px; pointer-events: none; }
+.hero-copy .k { font-size: 12px; letter-spacing: .06em; color: #E2E2DE; }
+.hero-copy h1 { margin-top: 10px; font-size: 31px; line-height: 1.28; font-weight: 600; letter-spacing: -.035em; text-shadow: 0 2px 18px rgba(0,0,0,.35); }
+.hero-copy .dot { width: 7px; height: 7px; margin-left: 4px; vertical-align: baseline; }
+.hero.home .award-badge { top: 214px; }
+@media (min-width: 900px) {
+  .hero-copy { top: 150px; }
+  .hero-copy .k { font-size: 15px; }
+  .hero-copy h1 { font-size: 56px; }
+  .hero-copy .dot { width: 11px; height: 11px; }
+  .hero.home .award-badge { top: 344px; }
+}
