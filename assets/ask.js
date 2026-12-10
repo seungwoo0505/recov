@@ -44,7 +44,8 @@
   function buildMessage(form) {
     var kinds = Array.prototype.filter.call(form.querySelectorAll('input[name="kind"]'), function (c) { return c.checked; })
       .map(function (c) { return c.value; });
-    var lines = [
+    var ref = val(form, 'ref_work');
+    var lines = (ref ? ['참고 작업: ' + ref, ''] : []).concat([
       '원하는 작업: ' + (kinds.join(', ') || '(고르지 않음)'),
       '',
       '만들고 싶은 것:',
@@ -58,7 +59,7 @@
       '답변 받을 메일: ' + val(form, 'email'),
       '',
       '보낸 페이지: ' + location.href.split('#')[0]
-    ];
+    ]);
     return lines.join('\n');
   }
   function done(form) {

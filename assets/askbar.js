@@ -85,6 +85,43 @@
     update();
   }
 
+  // 의뢰 양식(service): ?ref=작업 이 있으면 '참고 작업' 카드 + 작업 종류 미리 고르기 + 메일에 들어갈 숨은 칸
+  function prefill() {
+    var m = /[?&]ref=([a-z]+)(?:&|$)/.exec(location.search);
+    var k = m && m[1];
+    if (!k || !Object.prototype.hasOwnProperty.call(WORKS, k)) return;
+    var w = WORKS[k];
+    var form = document.querySelector('#request form[data-ask]');
+    var fs = form && form.querySelector('fieldset');
+    if (!fs) return;
+
+    var hid = el('input');
+    hid.type = 'hidden'; hid.name = 'ref_work'; hid.value = w.name;
+    var card = el('div', 'ref-card');
+    var img = el('img');
+    img.src = '../' + w.img; img.alt = ''; img.width = 54; img.height = 54; img.decoding = 'async';
+    var txt = el('span', 'rc-txt');
+    txt.appendChild(el('small', '', '참고 작업'));
+    txt.appendChild(el('b', '', w.name));
+    txt.appendChild(el('em', '', '이 작업과 비슷한 것을 의뢰합니다'));
+    var x = el('button', 'ref-x', '✕');
+    x.type = 'button'; x.setAttribute('aria-label', '참고 작업 빼기');
+    x.addEventListener('click', function () {
+      card.remove(); hid.remove();
+      var first = form.querySelector('input[name="kind"]');
+      if (first) first.focus();
+    });
+    card.appendChild(img); card.appendChild(txt); card.appendChild(x);
+    form.insertBefore(hid, fs);
+    form.insertBefore(card, fs);
+
+    form.querySelectorAll('input[name="kind"]').forEach(function (c) {
+      if (w.kinds.indexOf(c.value) !== -1) c.defaultChecked = c.checked = true;
+    });
+  }
+
+  if (page === 'service') prefill();
+
   if (page === 'home' || (page === 'work' && work)) {
     if (work) tagLinks();
     var bar = buildBar();
