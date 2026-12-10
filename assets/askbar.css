@@ -25,7 +25,8 @@
 .ask-bar .ab-go { flex: none; padding: 12px 15px; border-radius: 11px; background: var(--accent); color: #fff; font-size: 14px; font-weight: 700; letter-spacing: -.01em; }
 .ask-bar .ab-arr { display: none; font-style: normal; }
 @media (max-width: 899.98px) {
-  .has-askbar .hero.home .foot { padding-bottom: calc(96px + env(safe-area-inset-bottom)); }   /* 첫 화면은 늘 꽉 찬 높이라 띠가 캡션 자리를 덮는다 */
+  /* 첫 화면은 늘 꽉 찬 높이라 띠가 캡션 자리를 덮는다. 첫 화면엔 늘 띠가 있으니 스크립트를 기다리지 않는다(처음 열 때 캡션이 튀지 않게) */
+  .hero.home .foot { padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
   .has-askbar .site-footer { padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
 }
 @media (min-width: 900px) {

@@ -36,6 +36,7 @@
     if (page === 'work' && work) {
       a.href = '../service/?ref=' + key + '#request';
       var img = el('img');
+      img.loading = 'lazy';   // PC에서는 사진 칸이 숨겨져 있어 받지 않는다
       img.src = '../' + work.img; img.alt = ''; img.width = 42; img.height = 42; img.decoding = 'async';
       ref.appendChild(img);
       txt.appendChild(el('small', '', '이 작업처럼 만들고 싶다면'));
