@@ -490,3 +490,10 @@ a { transition: color .25s ease; }
 .history .awards { display: flex; gap: 6px; margin: 8px 0 0; }
 .history .awards .award { margin: 0; }
 @media (min-width: 900px) { .history .awards { margin: 0 0 0 auto; align-self: center; } }
+
+/* 세로 실물 사진 칸 (지게차 07) — 휴대폰은 화면 폭 그대로, PC는 다른 단계 그림과 같은 높이(760 : 500)로 왼쪽에 세움 */
+.step .pic.tall img { aspect-ratio: auto; object-fit: contain; }
+@media (min-width: 900px) {
+  .step .pic.tall { aspect-ratio: 760 / 500; display: flex; }
+  .step .pic.tall img { width: auto; height: 100%; max-width: 100%; }
+}
