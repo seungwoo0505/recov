@@ -12,6 +12,8 @@
     shuttle:   { name: '우주왕복선 무드등',                img: 'img/shuttle_case.jpg?v=1',   kinds: [KIND.design, KIND.sample] },
     obang:     { name: '오방등 무드등',                    img: 'img/obang_case.jpg?v=1',     kinds: [KIND.design, KIND.sample] },
     forklift:  { name: '지게차 교육 시뮬레이터 콕핏',      img: 'img/forklift_case.jpg?v=2',  kinds: [KIND.mech, KIND.make] },
+    formula:   { name: '포뮬러 시뮬레이터 콕핏',            img: 'img/formula_case.jpg?v=1',    kinds: [KIND.mech, KIND.make] },
+    gt:        { name: 'GT 시뮬레이터 콕핏',                img: 'img/gt_case.jpg?v=1',         kinds: [KIND.mech, KIND.make] },
     gatemedal: { name: '메달 거치 무드등',                 img: 'img/gatemedal_case.jpg?v=2', kinds: [KIND.design, KIND.sample] }
   };
   window.RL_WORKS = WORKS;
@@ -45,7 +47,7 @@
     } else {
       a.href = '#contact';
       txt.appendChild(el('small', '', '스케치 한 장이면 시작할 수 있어요'));
-      txt.appendChild(el('b', '', '제품 디자인 · 샘플 제작'));
+      txt.appendChild(el('b', '', '기구설계 · 제품 디자인 · 샘플 제작'));
       go = el('span', 'ab-go', '의뢰하기');
     }
     go.appendChild(el('i', 'ab-arr', ' →')).setAttribute('aria-hidden', 'true');

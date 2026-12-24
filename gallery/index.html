@@ -84,14 +84,16 @@
 <script>
 // 홈페이지를 못 읽을 때만 쓰는 예비 목록
 var FALLBACK = [
-  { href:"../boneul/",    img:"../img/lant_case.jpg?v=4",      tag:"Stone Lantern", name:"나주 서문 석등 무드등" },
+  { href:"../formula/",   img:"../img/formula_case.jpg?v=1",   tag:"Formula Sim",   name:"포뮬러 레이싱 시뮬레이터 콕핏" },
+  { href:"../fitholder/", img:"../img/fit_case_web.jpg?v=1",   tag:"Fit Holder",    name:"차량용 맞춤 홀더 설계 도구" },
+  { href:"../forklift/",  img:"../img/forklift_case.jpg?v=2",  tag:"Forklift Sim",  name:"지게차 교육 시뮬레이터 콕핏" },
+  { href:"../gt/",        img:"../img/gt_case.jpg?v=1",        tag:"GT Sim",        name:"GT 레이싱 시뮬레이터 콕핏" },
   { href:"../hexatrail/", img:"../img/hex_hero_d.jpg?v=2",     tag:"Medal Case",    name:"러닝 메달케이스" },
   { href:"../gwanghwa/",  img:"../img/gw_case_real.jpg?v=4",   tag:"Haechi Gate",   name:"광화수문 라이트박스", badge:"제2회 서울 브랜드 굿즈 공모 선정" },
-  { href:"../fitholder/", img:"../img/fit_case_web.jpg?v=1",   tag:"Fit Holder",    name:"차량용 맞춤 홀더 설계 도구" },
+  { href:"../boneul/",    img:"../img/lant_case.jpg?v=4",      tag:"Stone Lantern", name:"나주 서문 석등 무드등" },
   { href:"../shuttle/",   img:"../img/shuttle_case.jpg?v=1",   tag:"Space Shuttle", name:"우주왕복선 무드등" },
-  { href:"../obang/",     img:"../img/obang_case.jpg?v=1",     tag:"Obangdeung",    name:"오방등 무드등" },
-  { href:"../forklift/",  img:"../img/forklift_case.jpg?v=2",  tag:"Forklift Sim",  name:"지게차 교육 시뮬레이터 콕핏" },
-  { href:"../gatemedal/", img:"../img/gatemedal_case.jpg?v=2", tag:"Medal Light",   name:"메달 거치 무드등" }
+  { href:"../gatemedal/", img:"../img/gatemedal_case.jpg?v=2", tag:"Medal Light",   name:"메달 거치 무드등" },
+  { href:"../obang/",     img:"../img/obang_case.jpg?v=1",     tag:"Obangdeung",    name:"오방등 무드등" }
 ];
 // 작품 목록은 홈페이지(../) Work 타일에서 그대로 읽는다 → 작품을 추가할 때 홈페이지 한 곳만 고치면 된다
 window.WORKS_READY = fetch('../', { cache: 'no-cache' }).then(function(r){ return r.text(); }).then(function(html){
